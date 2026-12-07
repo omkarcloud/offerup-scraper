@@ -1,0 +1,1 @@
+{"data": {"geocodeLocation": {"location": {"city": "Paris", "latitude": 48.8566, "longitude": 2.3522, "state": "Île-de-France", "zipCode": "75004", "__typename": "UserLocation"}, "__typename": "GeocodeLocationResponse"}}}

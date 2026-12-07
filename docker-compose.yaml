@@ -1,0 +1,11 @@
+services:
+  offerup-scraper:
+    build: .
+    restart: unless-stopped
+    ports:
+      - "8000:8000"
+    environment:
+      - PORT=8000
+      # Optional. OfferUp serves the United States only: from a US connection, leave this unset.
+      # From anywhere else, or if OfferUp turns your IP away, set a US datacenter proxy.
+      # - OFFERUP_PROXY=http://user:pass@host:port

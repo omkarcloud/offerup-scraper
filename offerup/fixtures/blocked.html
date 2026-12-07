@@ -1,0 +1,197 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Access blocked | OfferUp</title>
+  <style>
+    :root {
+      --brand: #00a87e;
+      --brand-dark: #008a68;
+      --text: #1b1b1b;
+      --muted: #5c5c5c;
+      --border: #e3e3e3;
+      --surface: #f6f7f7;
+      --bg: #ffffff;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --text: #f2f2f2;
+        --muted: #b3b3b3;
+        --border: #3a3a3a;
+        --surface: #1f2222;
+        --bg: #121414;
+      }
+    }
+    * { box-sizing: border-box; }
+    html, body { margin: 0; }
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font: 16px/1.5 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px 16px;
+    }
+    main { width: 100%; max-width: 520px; text-align: center; }
+    .logo { font-weight: 800; font-size: 40px; color: var(--brand); letter-spacing: -1px; line-height: 1; margin-bottom: 32px; }
+    .art { width: 160px; height: auto; margin: 0 auto 16px; display: block; }
+    h1 { font-size: 26px; line-height: 1.25; margin: 0 0 12px; }
+    p { margin: 0 0 16px; color: var(--muted); }
+    ol {
+      text-align: left;
+      margin: 0 0 24px;
+      padding: 16px 16px 16px 36px;
+      background: var(--surface);
+      border-radius: 12px;
+    }
+    li { margin: 4px 0; }
+    .actions { display: flex; flex-direction: column; gap: 12px; margin-bottom: 24px; }
+    .btn {
+      display: block;
+      padding: 14px 16px;
+      border-radius: 999px;
+      font-weight: 600;
+      font-size: 16px;
+      text-decoration: none;
+      cursor: pointer;
+      border: 2px solid var(--brand);
+    }
+    .btn-primary { background: var(--brand); color: #fff; }
+    .btn-primary:hover { background: var(--brand-dark); border-color: var(--brand-dark); }
+    .btn-secondary { background: transparent; color: var(--brand); }
+    .ref {
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px 16px;
+      font-size: 14px;
+      color: var(--muted);
+      text-align: left;
+    }
+    .ref-row { display: flex; justify-content: space-between; align-items: center; gap: 8px; padding: 4px 0; }
+    .ref code { font: 600 14px/1.4 ui-monospace, SFMono-Regular, Menlo, monospace; color: var(--text); word-break: break-all; }
+    .copy { background: none; border: 0; color: var(--brand); font-weight: 600; font-size: 14px; cursor: pointer; padding: 4px; }
+  </style>
+</head>
+<body>
+  <main>
+    <div class="logo">OfferUp</div>
+    <!-- Reuse the existing bear illustration here, e.g. <img class="art" src="https://…/bear.svg" alt="">.
+         Cloudflare inlines static images/CSS when the page is published. -->
+
+    <h1>We can't show this page right now</h1>
+    <p>Our security system flagged something unusual about your connection, so we paused access to keep OfferUp safe.</p>
+
+    <ol>
+      <li>Turn off any VPN, proxy, or privacy relay.</li>
+      <li>Switch networks if you can (for example, Wi-Fi to mobile data).</li>
+      <li>Tap <strong>Try again</strong>.</li>
+    </ol>
+
+    <div class="actions">
+      <a class="btn btn-primary" href="" data-action="retry">Try again</a>
+      <a class="btn btn-secondary" id="support" href="https://help.offerup.com/hc/en-us/requests/new?ticket_form_id=31935370993812" data-action="contact_support">Contact support</a>
+    </div>
+
+    <p>Still blocked? Contact support and we'll include the reference code below for you.</p>
+
+    <div class="ref">
+      <div class="ref-row">
+        <span>Reference code <code id="ray">a65229363fbd8672</code></span>
+        <button class="copy" type="button" data-action="copy_ray_id">Copy</button>
+      </div>
+      <div class="ref-row"><span>Your IP <code id="ip"></code></span></div>
+      <span id="geo" hidden>US</span>
+    </div>
+  </main>
+
+  <script>
+    (function () {
+      // Cloudflare fills the error tokens in the markup above; read them back from the DOM.
+      var text = function (id) { return document.getElementById(id).textContent.trim(); };
+      var RAY_ID = text('ray');
+      var CLIENT_IP = text('ip');
+      var GEO = text('geo');
+      // Set per Cloudflare custom page so events show which rule family fired.
+      var BLOCK_TYPE = 'waf_block';
+      var SCREEN_NAME = 'cloudflare_block';
+
+      var queue = [];
+      var log = function (name, params) { queue.push([name, params]); };
+
+      var baseParams = {
+        screen_name: SCREEN_NAME,
+        screen_path: location.pathname,
+        block_type: BLOCK_TYPE,
+        ray_id: RAY_ID,
+        geo: GEO,
+      };
+
+      function merge(extra) {
+        var out = {};
+        for (var k in baseParams) out[k] = baseParams[k];
+        for (var j in extra) out[j] = extra[j];
+        return out;
+      }
+
+      var support = document.getElementById('support');
+      support.href += '&tf_subject=' + encodeURIComponent('Access blocked (Ref ' + RAY_ID + ')') +
+        '&tf_description=' + encodeURIComponent([
+          'I was blocked while trying to open OfferUp.',
+          '',
+          'Reference code: ' + RAY_ID,
+          'IP: ' + CLIENT_IP,
+          'Country: ' + GEO,
+          'Page: ' + location.href,
+          'Time: ' + new Date().toISOString(),
+          'Browser: ' + navigator.userAgent,
+          '',
+          'What I was trying to do:',
+          '',
+        ].join(String.fromCharCode(10)));
+
+      document.addEventListener('click', function (e) {
+        var el = e.target.closest('[data-action]');
+        if (!el) return;
+        var action = el.getAttribute('data-action');
+        log('cf_block_action', merge({ action: action }));
+
+        if (action === 'retry') {
+          e.preventDefault();
+          setTimeout(function () { location.reload(); }, 150);
+        }
+        if (action === 'copy_ray_id' && navigator.clipboard) {
+          navigator.clipboard.writeText(RAY_ID).then(function () { el.textContent = 'Copied'; }, function () {});
+        }
+      });
+
+      // Loaded at runtime (not inlined by Cloudflare at publish) so the SDK stays current.
+      var v = '11.6.0';
+      Promise.all([
+        import('https://www.gstatic.com/firebasejs/' + v + '/firebase-app.js'),
+        import('https://www.gstatic.com/firebasejs/' + v + '/firebase-analytics.js'),
+      ]).then(function (mods) {
+        var app = mods[0].initializeApp({
+          apiKey: 'AIzaSyBr-GkZOhmqUUWAN3rqSXpyrX9t0UyPg8E',
+          authDomain: 'offerup-api-prod.firebaseapp.com',
+          projectId: 'offerup-api-prod',
+          storageBucket: 'offerup-api-prod.appspot.com',
+          messagingSenderId: '908780932154',
+          appId: '1:908780932154:web:f8c45204ecb8baa2b3f903',
+          measurementId: 'G-JPXV0F18DW',
+        });
+        var analytics = mods[1].getAnalytics(app);
+        log = function (name, params) { mods[1].logEvent(analytics, name, params); };
+
+        log('screen_view', merge({ firebase_screen: SCREEN_NAME }));
+        log('cf_block_shown', merge({ referrer: document.referrer || '(direct)' }));
+        queue.forEach(function (q) { log(q[0], q[1]); });
+        queue = [];
+      }).catch(function () { /* analytics blocked; page still works */ });
+    })();
+  </script>
+<script>window.__CF$cv$params={r:'a65229363fbd8672',t:'MTc5NjQ2NDM3Nw==',u:'01a2459efdec7718b627895525e51182',ut:'CtWt2BYBYQd2QxXA6YXUPCMPZ4NEFrUM3C1Z81Ra9gq_-3MCyNNmeB-WBLnXwG4wxFM4ChAVDDKl4pkaqx8MfgbBZEEQjAbhncOZnwEC1K9fiWmg21mrjNeXRKZYpS1AMSu1Y7ZD72oySBUAb7IZzAxCZyH1Pb4HPXttqrYk4-engJQ15pfDeU9sLEVFjqXl',i:60};(function(){if(!document.body)return;var l=window.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/precursor/main.js?ray=a65229363fbd8672',s=document.createElement('script');s.src=o?new URL(u,o).href:u;document.head.appendChild(s);})();</script></body>
+</html>

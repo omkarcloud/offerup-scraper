@@ -1,0 +1,1 @@
+{"data": {"geocodeLocation": {"location": {"city": null, "latitude": 0, "longitude": 0, "state": null, "zipCode": null, "__typename": "UserLocation"}, "__typename": "GeocodeLocationResponse"}}}

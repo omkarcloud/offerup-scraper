@@ -1,0 +1,1 @@
+{"data": {"geocodeLocation": {"location": {"city": "Austin", "latitude": 30.26759, "longitude": -97.74299, "state": "TX", "zipCode": "78701", "__typename": "UserLocation"}, "__typename": "GeocodeLocationResponse"}}}

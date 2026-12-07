@@ -1,0 +1,1 @@
+{"data": {"geocodeLocation": {"location": {"city": "New York", "latitude": 40.7528367, "longitude": -73.99616139999999, "state": "NY", "zipCode": "10001", "__typename": "UserLocation"}, "__typename": "GeocodeLocationResponse"}}}
